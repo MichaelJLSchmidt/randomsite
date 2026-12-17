@@ -82,7 +82,8 @@ function mount(key: RouteKey) {
   const def = pages[key];
   current?.destroy();
   // kill leftover loops of the previous page before its DOM goes away
-  gsap.killTweensOf(pagesRoot.querySelectorAll('*'));
+  const old = pagesRoot.querySelectorAll('*');
+  if (old.length) gsap.killTweensOf(old);
   pagesRoot.innerHTML = def.render();
   pageNav.innerHTML = '';
   pageNav.style.display = key === 'home' ? 'none' : '';

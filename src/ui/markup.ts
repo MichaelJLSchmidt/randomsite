@@ -33,10 +33,10 @@ export function contactMarkup(current: RouteKey) {
         ${socialLinks()}
       </div>
     </div>
-    <nav class="nav-site" aria-label="Pages">
+    <nav class="nav-site" aria-label="Pages"><ul>
       ${pages
         .map((r) => `<li><a href="${href(r.path)}" class="${r.key === current ? 'is-current' : ''}" data-link>${r.label}</a></li>`)
         .join('')}
-    </nav>
+    </ul></nav>
   </section>`;
 }

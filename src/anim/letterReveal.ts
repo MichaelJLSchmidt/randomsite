@@ -235,7 +235,7 @@ function buildS(root: SVGGElement, master: gsap.core.Timeline) {
   root.appendChild(mask);
 
   const body = el('path', { d: spine, class: 'stroke', fill: 'none', 'stroke-width': 150 });
-  body.style.stroke = 'var(--c-navy-letter)';
+  body.style.stroke = 'var(--c-navy-panel)';
   root.appendChild(body);
 
   const len = (body as SVGPathElement).getTotalLength();
@@ -248,7 +248,7 @@ function buildS(root: SVGGElement, master: gsap.core.Timeline) {
     [40, 150], [170, 260], [290, 380], [400, 500], [520, 640],
   ].map(([y0, y1]) => {
     const p = el('path', { d: wavyBand(160, 760, y0, y1, rand) });
-    p.style.fill = 'var(--c-navy-letter)';
+    p.style.fill = 'var(--c-navy-panel)';
     strips.appendChild(p);
     return p;
   });

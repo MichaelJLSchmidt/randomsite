@@ -229,6 +229,10 @@ svg {
   padding: 17px 15px;
 }
 
+.nav-toggle .lines .line {
+  display: block;
+}
+
 .nav-toggle .lines.open .line {
   width: 16px;
   height: 2px;
@@ -678,6 +682,10 @@ svg {
   bottom: 85px;
   left: 0;
   z-index: 3;
+  width: 100%;
+}
+
+.nav-site ul {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   width: 100%;
@@ -1041,7 +1049,8 @@ svg {
 .layout-studio .page-section:not(.section-contact) { background: var(--c-navy); }
 .layout-studio .section-intro .section-title { color: var(--c-coral); }
 .layout-studio .section-highlight { font-size: calc(var(--fs-highlight) * 0.78); }
-.layout-studio .letter .fill { fill: var(--c-navy-letter); }
+.layout-studio .letter .fill { fill: var(--c-navy-panel); }
+.section-team .section-scroll { display: none; }
 
 .section-team .section-inner { align-items: stretch; }
 
