@@ -1,6 +1,6 @@
 import { gsap } from 'gsap';
 import { SplitText } from 'gsap/SplitText';
-import { studio } from '../content';
+import { maison } from '../content';
 import { memberArt } from '../art/scenes';
 import { contactMarkup, introMarkup, scrollCue } from '../ui/markup';
 import { SectionController, contactSection, introSection, type SectionHandler } from '../ui/sections';
@@ -13,7 +13,7 @@ const palette = [
 ];
 
 function teamMarkup() {
-  const t = studio.team;
+  const t = maison.team;
   return `
   <section class="page-section section-team" id="team" data-title="Team">
     <div class="section-inner">
@@ -71,23 +71,23 @@ function teamSection(section: HTMLElement): SectionHandler {
   };
 }
 
-export const studioPage: PageDef = {
-  key: 'studio',
-  title: 'Studio — rndm.',
+export const maisonPage: PageDef = {
+  key: 'maison',
+  title: 'Maison — rndm.',
   color: '#263366',
   toggleLine: '#222e5c',
   render: () => `
     <div class="page-container layout-studio">
-      ${introMarkup('intro', studio.intro)}
+      ${introMarkup('intro', maison.intro)}
       ${teamMarkup()}
-      ${contactMarkup('studio')}
+      ${contactMarkup('maison')}
     </div>`,
   mount(root, pageNav) {
     const layout = root.querySelector<HTMLElement>('.layout-studio')!;
     const ctrl = new SectionController(
       layout,
       {
-        intro: introSection(layout.querySelector('#intro')!, 'S'),
+        intro: introSection(layout.querySelector('#intro')!, 'M'),
         team: teamSection(layout.querySelector('#team')!),
         contact: contactSection(layout.querySelector('#contact')!),
       },

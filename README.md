@@ -62,7 +62,7 @@ bullet. Button fills: `scaleY` with `cubic-bezier(.77,0,.175,1)` 0.3 s.
 ```bash
 npm install
 npm run dev      # http://localhost:5173/randomsite/
-npm run build    # dist/ + SPA fallbacks for /vision/, /works/, /studio/
+npm run build    # dist/ + SPA fallbacks for /vision/, /works/, /maison/
 ```
 
 Pushing to `main` deploys via `.github/workflows/deploy.yml`.

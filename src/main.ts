@@ -10,14 +10,14 @@ import { socialLinks } from './ui/markup';
 import { homePage } from './pages/home';
 import { visionPage } from './pages/vision';
 import { worksPage } from './pages/works';
-import { studioPage } from './pages/studio';
+import { maisonPage } from './pages/maison';
 import type { PageDef, PageInstance } from './pages/types';
 
 const pages: Record<RouteKey, PageDef> = {
   home: homePage,
   vision: visionPage,
   works: worksPage,
-  studio: studioPage,
+  maison: maisonPage,
 };
 
 const app = document.getElementById('app')!;
@@ -57,7 +57,7 @@ app.innerHTML = `
           <ul class="menu">
             <li><a href="${pathFor('vision')}">Vision</a></li>
             <li><a href="${pathFor('works')}">Works</a></li>
-            <li><a href="${pathFor('studio')}">Studio</a></li>
+            <li><a href="${pathFor('maison')}">Maison</a></li>
           </ul>
         </div>
       </div>

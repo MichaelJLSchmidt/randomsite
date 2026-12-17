@@ -28,7 +28,7 @@ export const homePage: PageDef = {
       <canvas class="wave" aria-hidden="true"></canvas>
       ${panel('home-works', 'works/', home.works, homeWorksArt())}
       ${panel('home-vision', 'vision/', home.vision, homeVisionArt())}
-      ${panel('home-studio', 'studio/', home.studio, homeStudioArt())}
+      ${panel('home-studio', 'maison/', home.maison, homeStudioArt())}
     </div>`,
 
   mount(root) {

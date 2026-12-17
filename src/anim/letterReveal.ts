@@ -119,14 +119,19 @@ export function buildV(group: SVGGElement, o: VOptions): gsap.core.Timeline {
 
   // --- notch strips -------------------------------------------------------
   // [y0, y1, originY, durationFrames] — positions/durations from the "Slim 1–5" layers
-  const notchHalf = (y: number) => Math.max(0, (REST_IN - hb) * (1 - (y - T) / (340 - T)));
-  const stripSpec: [number, number, number, number][] = [
-    [T - 8, 92, T, 9.5],
-    [106, 180, 140, 10.8],
-    [186, 250, 214, 13.5],
-    [258, 298, 276, 17.6],
-    [300, 330, 302, 12],
-  ];
+  // apex of the notch where the two inner edges cross (340 for the reference V)
+  const apex = T + (bend - T) * ((REST_IN - hb) / REST_IN);
+  const ky = (y: number) => T + ((y - 30) * (apex - T)) / (340 - 30);
+  const notchHalf = (y: number) => Math.max(0, (REST_IN - hb) * (1 - (y - T) / (apex - T)));
+  const stripSpec: [number, number, number, number][] = (
+    [
+      [22, 92, 30, 9.5],
+      [106, 180, 140, 10.8],
+      [186, 250, 214, 13.5],
+      [258, 298, 276, 17.6],
+      [300, 330, 302, 12],
+    ] as [number, number, number, number][]
+  ).map(([a, b, c, d]) => [ky(a), ky(b), ky(c), d]);
   const strips = el('g', { 'clip-path': `url(#${clipId})` });
   group.appendChild(strips);
   const stripEls = stripSpec.map(([y0, y1]) => {
@@ -139,10 +144,10 @@ export function buildV(group: SVGGElement, o: VOptions): gsap.core.Timeline {
   // --- streaks & droplets (the "Slim barre" + ellipse layers) --------------
   // [dx from centre, y, initial scaleX (sign = direction), startFrame, endFrame]
   const streakSpec: [number, number, number, number, number][] = [
-    [126 * k, 90, 2.8, 21, 29],
-    [-47 * k, 255, -1.9, 23, 28],
-    [-56 * k, 195, -1.9, 23, 31],
-    [89 * k, 241, 2.5, 24, 32],
+    [126 * k, ky(90), 2.8, 21, 29],
+    [-47 * k, ky(255), -1.9, 23, 28],
+    [-56 * k, ky(195), -1.9, 23, 31],
+    [89 * k, ky(241), 2.5, 24, 32],
   ];
   const streaks = streakSpec.map(([dx, y]) => {
     const e = el('ellipse', { class: 'fill', cx: cx + dx, cy: y, rx: 22, ry: 5 });
@@ -150,8 +155,8 @@ export function buildV(group: SVGGElement, o: VOptions): gsap.core.Timeline {
     return e;
   });
   const drops = [
-    [106 * k, 181, 22, 28],
-    [-52 * k, 252, 26, 35],
+    [106 * k, ky(181), 22, 28],
+    [-52 * k, ky(252), 26, 35],
   ].map(([dx, y]) => {
     const e = el('ellipse', { class: 'fill', cx: cx + dx, cy: y, rx: 18, ry: 3.5 });
     group.appendChild(e);
@@ -195,7 +200,7 @@ export function buildV(group: SVGGElement, o: VOptions): gsap.core.Timeline {
   return tl;
 }
 
-export type LetterKey = 'V' | 'W' | 'S';
+export type LetterKey = 'V' | 'W' | 'M' | 'S';
 
 /**
  * Creates the full letter SVG and its reveal timeline.
@@ -215,6 +220,8 @@ export function createLetter(letter: LetterKey): { svg: SVGSVGElement; timeline:
     root.append(a, b);
     master.add(buildV(a, { cx: 262, halfBase: 58, spread: 0.66, seed: 11 }).play(), 0);
     master.add(buildV(b, { cx: 638, halfBase: 58, spread: 0.66, seed: 23 }).play(), 0.12);
+  } else if (letter === 'M') {
+    buildM(root, master);
   } else {
     buildS(root, master);
   }
@@ -264,4 +271,42 @@ function buildS(root: SVGGElement, master: gsap.core.Timeline) {
       .set(b, { autoAlpha: 1, scaleY: 1, scaleX: 0.7, svgOrigin: `450 ${bb}` }, f(4 + i * 3))
       .to(b, { scaleY: 0, scaleX: 1.2, duration: f(10 + i * 2), ease: EASE_BAR }, f(8 + i * 3));
   });
+}
+
+/** A plain stem that grows from the baseline with the same overshoot/settle as the V's bar */
+function buildStem(group: SVGGElement, x0: number, x1: number, top: number, base: number) {
+  const r = el('polygon', { class: 'fill' });
+  group.appendChild(r);
+  const st = { h: 0 };
+  const render = () => {
+    const t = base - st.h;
+    r.setAttribute('points', pts([[x0, t], [x1, t], [x1, base], [x0, base]]));
+  };
+  render();
+  const tl = gsap.timeline({ paused: true, onUpdate: render });
+  tl.to(st, { h: base - top + 12, duration: f(10), ease: EASE_BAR }, 0).to(st, { h: base - top, duration: f(9), ease: EASE_SETTLE }, f(10));
+  return tl;
+}
+
+/**
+ * "M" = two stems + a V hanging between their tops. The stems shoot up first
+ * (left, then right), then the middle V plays the full reference choreography:
+ * its stem grows, splits into legs that swing out onto the stems' tops with
+ * overshoot, and the notch strips tear open.
+ */
+function buildM(root: SVGGElement, master: gsap.core.Timeline) {
+  const T = 30;
+  const B = 670;
+  const stemW = 128;
+  const left = 132;
+  const right = 900 - left;
+  const stems = el('g');
+  const middle = el('g');
+  root.append(stems, middle);
+  master.add(buildStem(stems, left, left + stemW, T, B).play(), 0);
+  master.add(buildStem(stems, right - stemW, right, T, B).play(), 0.08);
+  // outer top corners of the V land on the stems' outer edges
+  const hb = 56;
+  const spread = (450 - hb - left) / 273;
+  master.add(buildV(middle, { cx: 450, halfBase: hb, top: T, base: 520, bend: 400, spread, seed: 41 }).play(), 0.18);
 }

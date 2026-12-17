@@ -13,7 +13,7 @@ export const routes = [
   { path: '', key: 'home', label: 'Home' },
   { path: 'vision/', key: 'vision', label: 'Vision' },
   { path: 'works/', key: 'works', label: 'Works' },
-  { path: 'studio/', key: 'studio', label: 'Studio' },
+  { path: 'maison/', key: 'maison', label: 'Maison' },
 ] as const;
 
 export type RouteKey = (typeof routes)[number]['key'];
@@ -21,7 +21,7 @@ export type RouteKey = (typeof routes)[number]['key'];
 export const home = {
   works: { title: 'Works', catcher: 'We craft playful and<br>purposeful websites' },
   vision: { title: 'Vision', catcher: 'Every project starts<br>with one clear idea' },
-  studio: { title: 'Studio', catcher: 'A tiny studio that cares<br>about every pixel' },
+  maison: { title: 'Maison', catcher: 'A tiny studio that cares<br>about every pixel' },
 };
 
 export const vision = {
@@ -88,9 +88,9 @@ export const works = {
   ],
 };
 
-export const studio = {
+export const maison = {
   intro: {
-    title: 'Studio',
+    title: 'Maison',
     highlight: 'Ten years of<br>making things<br>side by side',
     text: 'We prefer direct relationships with curious people over layers of process and paperwork.',
   },
