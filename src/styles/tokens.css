@@ -1,0 +1,96 @@
+/* =============================================================================
+   Design tokens — extracted from the reference theme (style.css + canvas code)
+   ========================================================================== */
+:root {
+  /* Brand palette */
+  --c-white: #fff;
+  --c-coral: #f76c6c;          /* vision / process background */
+  --c-coral-letter: #f87b7b;   /* big background letter on coral */
+  --c-coral-bright: #fa7774;
+  --c-coral-ink: #de6161;      /* burger lines on coral */
+  --c-red: #ee4d51;            /* contact titles */
+  --c-sky: #a8d0e6;            /* works / home background */
+  --c-sky-letter: #9bc9e1;
+  --c-sky-ink: #83b0c9;
+  --c-navy: #263366;           /* studio background */
+  --c-navy-deep: #24305e;
+  --c-navy-letter: #28366c;
+  --c-navy-panel: #2c3970;
+  --c-navy-line: #2e3d78;
+  --c-navy-muted: #3a456e;
+  --c-navy-ink: #222e5c;
+  --c-night: #1c285e;
+  --c-indigo: #303f80;         /* menu labels */
+  --c-lavender: #9eaad9;
+  --c-pink-1: #f99797;         /* menu left column */
+  --c-pink-2: #faabab;         /* menu right column */
+  --c-loader: #ffbec9;
+  --c-teal: #79c4c8;           /* contact section */
+  --c-teal-light: #8ccdd0;
+  --c-teal-ink: #4d9299;
+  --c-brown: #7d5454;
+  --c-grey: #535353;
+  --c-shade-10: rgba(0, 0, 0, 0.1);
+  --c-shade-20: rgba(0, 0, 0, 0.2);
+  --c-shade-50: rgba(0, 0, 0, 0.5);
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Sofia Sans', 'Helvetica Neue', Arial, sans-serif;
+  --fw-light: 300;
+  --fw-bold: 700;
+  --tracking-label: 0.2em;
+  --fs-label: 14px;
+  --fs-label-lg: 20px;
+  --fs-body: 16px;
+  --fs-intro: 22px;
+  --fs-highlight: 90px;
+  --fs-menu: 50px;
+  --fs-catcher: 26px;
+  --fs-catcher-xl: 48px;
+  --fs-step-title: 58px;
+
+  /* Easing — CSS equivalents of the GSAP eases used on the reference */
+  --ease-in-out-quart: cubic-bezier(0.77, 0, 0.175, 1);   /* button fills */
+  --ease-back-soft: cubic-bezier(0.18, 0.89, 0.67, 1.16); /* burger lines in */
+  --ease-back: cubic-bezier(0.18, 0.89, 0.63, 1.26);
+  --ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+
+  /* Durations */
+  --t-fast: 0.1s;
+  --t-base: 0.2s;
+  --t-med: 0.3s;
+
+  /* Layout */
+  --gutter: 50px;
+  --head-top: 40px;
+  --toggle-size: 46px;
+  --circle-size: 500px;
+}
+
+@media (max-width: 1366px) {
+  :root {
+    --fs-highlight: 60px;
+    --fs-menu: 40px;
+    --fs-step-title: 32px;
+    --circle-size: 400px;
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --gutter: 30px;
+    --head-top: 30px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --gutter: 20px;
+    --head-top: 22px;
+    --fs-highlight: 44px;
+    --fs-intro: 17px;
+    --fs-menu: 34px;
+    --circle-size: 300px;
+  }
+}
